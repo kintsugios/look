@@ -46,12 +46,13 @@ done
 # Icons that copy Apple's own: the Apple logo (start-here, folder-apple) and
 # the app icons of Finder (file-manager), App Store (softwarecenter,
 # system-software-install), Photos (shotwell), Safari, System Settings
-# (preferences, preferences-system, application-default-icon) and Calculator
-# (calc). Without them, Mint-Y, which the theme then inherits from, gives
+# (preferences, preferences-system, application-default-icon), Calculator
+# (calc), Disk Utility (gnome-disks) and the iMac (computer), both with the
+# Apple logo. Without them, Mint-Y, which the theme then inherits from, gives
 # Linux Mint's icons and logo. kintsugios-mac-extras has the same list.
 APPLE_LOOKALIKES=(start-here start-here-symbolic folder-apple folder-apple-symbolic file-manager
   softwarecenter system-software-install shotwell safari preferences preferences-system
-  application-default-icon calc)
+  application-default-icon calc gnome-disks computer)
 THEMES=("${SHARE}/icons/MacTahoe" "${SHARE}/icons/MacTahoe-light" "${SHARE}/icons/MacTahoe-dark")
 for theme in "${THEMES[@]}"; do
   for name in "${APPLE_LOOKALIKES[@]}"; do
