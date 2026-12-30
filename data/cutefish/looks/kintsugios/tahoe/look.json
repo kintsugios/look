@@ -3,7 +3,7 @@
   "name": "KintsugiOS",
   "description": "Clear glass like macOS Tahoe: a clear dock with round corners, a Control Center of separate modules, and the volume under its menu bar item.",
   "version": "1.0.0",
-  "license": "MIT",
+  "license": "BSD-3-Clause",
   "dock": {
     "material": {
       "blur": [0.8, 1.6, 6],
