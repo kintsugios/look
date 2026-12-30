@@ -1,3 +1,14 @@
+kintsugios-look (0.2.0) resolute; urgency=medium
+
+  * kintsugios-look also fits the Cutefish desktop: a look pack, defaults of
+    new users and the command "kintsugios-look apply" and "reset".
+  * It no longer needs Cinnamon: Cinnamon's defaults are now in
+    kintsugios-look-cinnamon, the boot screen in kintsugios-boot-screen.
+  * More icons that copy Apple's are gone: QuickTime Player, Safari, Mail,
+    Maps and Preview.
+
+ -- Christian Manivong <13945902+chrismanivong@users.noreply.github.com>  Wed, 30 Dec 2026 12:49:31 +0100
+
 kintsugios-look (0.1.0) resolute; urgency=medium
 
   * First version, moved here from the iso-builder repository.

@@ -1,0 +1,190 @@
+#!/usr/bin/python3
+"""kintsugios-look: give a user of the Cutefish desktop the look of KintsugiOS, or take it back.
+
+New users get it from /etc/skel. This command is for users that already exist. It goes through
+the D-Bus services of the desktop, so everything changes at once, without a new login. A value
+that the user has changed is left alone unless --force is given.
+"""
+import argparse
+import configparser
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+LOOK = "kintsugios/tahoe"
+LOOK_SOURCE = Path("/usr/share/kintsugios-look/looks") / LOOK
+BACKGROUNDS = "/usr/share/backgrounds/cutefishos"
+
+APPEARANCE = ("org.cutefish.Services", "/org/cutefish/Services/Appearance", "org.cutefish.Services.Appearance")
+DOCK = ("org.cutefish.Dock", "/Dock", "org.cutefish.Dock")
+
+# key, name for people, setter, D-Bus type, Cutefish's default, ours.
+# The values must be the same as in /etc/skel/.config/cutefish.
+APPEARANCE_VALUES = [
+    ("look", "Glas (Look)", "setLook", "s", "", LOOK),
+    ("wallpaper", "Hintergrundbild", "setWallpaper", "s", f"{BACKGROUNDS}/default.jpg",
+     f"{BACKGROUNDS}/kintsugios-glass.jpg"),
+    ("iconTheme", "Icons", "setIconTheme", "s", "Cutefish", "MacTahoe"),
+    ("cursorTheme", "Mauszeiger", "setCursorTheme", "s", "default", "WhiteSur-cursors"),
+    ("coloredWindowControls", "Farbige Fensterknöpfe", "setColoredWindowControls", "b", False, True),
+    ("systemFontPointSize", "Schriftgröße", "setSystemFontPointSize", "d", 9.0, 9.75),
+]
+# The dock has no readable properties: its values are read from shell.conf
+DOCK_VALUES = [
+    ("MinimizeEffect", "Effekt beim Minimieren", "setMinimizeEffect", "i", 0, 1),
+]
+
+
+class BusError(Exception):
+    pass
+
+
+def xdg(variable, fallback):
+    return Path(os.environ.get(variable) or Path.home() / fallback)
+
+
+STATE = xdg("XDG_STATE_HOME", ".local/state") / "kintsugios-look/previous.json"
+LOOK_LINK = xdg("XDG_DATA_HOME", ".local/share") / "cutefish/looks" / LOOK
+SHELL_CONF = xdg("XDG_CONFIG_HOME", ".config") / "cutefish/shell.conf"
+
+
+def busctl(*args):
+    result = subprocess.run(["busctl", "--user", "--json=short", *args], capture_output=True, text=True)
+    if result.returncode:
+        raise BusError(result.stderr.strip())
+    return json.loads(result.stdout) if result.stdout.strip() else None
+
+
+def text(signature, value):
+    return str(value).lower() if signature == "b" else str(value)
+
+
+class Appearance:
+    values = APPEARANCE_VALUES
+
+    def get(self, key, default):
+        return busctl("get-property", *APPEARANCE, key)["data"]
+
+    def set(self, setter, signature, value):
+        # "--": a value may start with a minus
+        busctl("call", "--", *APPEARANCE, setter, signature, text(signature, value))
+
+
+class Dock:
+    values = DOCK_VALUES
+
+    def get(self, key, default):
+        config = configparser.ConfigParser(interpolation=None, strict=False)
+        config.optionxform = str
+        try:
+            config.read(SHELL_CONF, encoding="utf-8")
+            return int(config.get("Dock", key, fallback=default))
+        except (configparser.Error, ValueError):
+            return default
+
+    def set(self, setter, signature, value):
+        busctl("call", "--", *DOCK, setter, signature, text(signature, value))
+
+
+def link_look():
+    """The desktop reads looks only from the user's own folder."""
+    if LOOK_LINK.is_symlink():
+        if LOOK_LINK.readlink() == LOOK_SOURCE:
+            return
+        LOOK_LINK.unlink()
+    elif LOOK_LINK.exists():
+        return      # an own copy of the user
+    LOOK_LINK.parent.mkdir(parents=True, exist_ok=True)
+    LOOK_LINK.symlink_to(LOOK_SOURCE)
+
+
+def read_state():
+    try:
+        return json.loads(STATE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def write_state(state):
+    if not state:
+        STATE.unlink(missing_ok=True)
+        return
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def each_value():
+    """Every value with its current state; a part of the desktop that does not answer is reported."""
+    for part in (Appearance(), Dock()):
+        for key, name, setter, signature, default, ours in part.values:
+            yield part, key, name, setter, signature, default, ours
+
+
+def apply(force):
+    link_look()
+    state, failed, kept = read_state(), False, False
+    for part, key, name, setter, signature, default, ours in each_value():
+        try:
+            current = part.get(key, default)
+            if current == ours:
+                print(f"  {name}: ist schon gesetzt")
+                continue
+            if current != default and not force:
+                print(f"  {name}: bleibt, du hast selbst gewählt ({current})")
+                kept = True
+                continue
+            part.set(setter, signature, ours)
+            state[key] = current
+            print(f"  {name}: gesetzt")
+        except BusError as error:
+            print(f"  {name}: nicht gesetzt ({error})", file=sys.stderr)
+            failed = True
+    write_state(state)
+    if kept:
+        print("Auch die selbst gewählten Werte ändern: kintsugios-look apply --force")
+    return failed
+
+
+def reset():
+    state, failed = read_state(), False
+    for part, key, name, setter, signature, default, ours in each_value():
+        try:
+            if part.get(key, default) != ours:
+                print(f"  {name}: bleibt, ist nicht von KintsugiOS")
+                state.pop(key, None)
+                continue
+            part.set(setter, signature, state.get(key, default))
+            state.pop(key, None)
+            print(f"  {name}: zurückgesetzt")
+        except BusError as error:
+            print(f"  {name}: nicht zurückgesetzt ({error})", file=sys.stderr)
+            failed = True
+    write_state(state)
+    if not failed and LOOK_LINK.is_symlink() and LOOK_LINK.readlink() == LOOK_SOURCE:
+        LOOK_LINK.unlink()
+    return failed
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        prog="kintsugios-look",
+        description="Gibt dem Cutefish-Desktop das Aussehen von KintsugiOS oder nimmt es zurück.")
+    commands = parser.add_subparsers(dest="command", required=True, metavar="apply|reset")
+    apply_parser = commands.add_parser("apply", help="Aussehen einschalten; selbst gewählte Werte bleiben")
+    apply_parser.add_argument("--force", action="store_true", help="auch selbst gewählte Werte ändern")
+    commands.add_parser("reset", help="vorherige Werte zurückholen")
+    args = parser.parse_args()
+
+    if os.geteuid() == 0:
+        sys.exit("Bitte ohne sudo starten: Das Aussehen gehört dem angemeldeten Benutzer.")
+    try:
+        busctl("get-property", *APPEARANCE, "iconTheme")
+    except (BusError, FileNotFoundError) as error:
+        sys.exit(f"Der Cutefish-Desktop antwortet nicht. Bitte im angemeldeten Desktop starten.\n({error})")
+    sys.exit(1 if (apply(args.force) if args.command == "apply" else reset()) else 0)
+
+
+if __name__ == "__main__":
+    main()

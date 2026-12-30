@@ -1,0 +1,4 @@
+bin/kintsugios-look usr/bin/
+data/kintsugios-glass.jpg usr/share/backgrounds/kintsugios/
+data/cutefish/looks usr/share/kintsugios-look/
+data/cutefish/skel/.config etc/skel/

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the kintsugios-look .deb into build/ (or the directory given
+# Builds the kintsugios-look packages into build/ (or the directory given
 # as $1). Builds right here when debhelper is installed, otherwise in an
 # ubuntu:26.04 container (needs Docker).
 set -euo pipefail
@@ -16,7 +16,7 @@ build() {   # $1 = source tree, $2 = output directory
     tar -C "$1" --exclude=./build --exclude=./.git -cf - . | tar -C "$tmp/src" -xf -
     # -A -d: only the arch "all" package, which needs no compiler
     (cd "$tmp/src" && dpkg-buildpackage -A -d -us -uc >&2)
-    cp "$tmp"/kintsugios-look_*_all.deb "$2/"
+    cp "$tmp"/kintsugios-*_all.deb "$2/"
     rm -rf "$tmp"
 }
 
@@ -33,4 +33,4 @@ else
         ubuntu:26.04 \
         /bin/bash -c '/src/tools/build-deb.sh /out && chown "$HOST_UID:$HOST_GID" /out/*.deb'
 fi
-ls -1 "$OUT"/kintsugios-look_*_all.deb
+ls -1 "$OUT"/kintsugios-*_all.deb

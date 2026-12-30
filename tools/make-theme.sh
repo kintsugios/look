@@ -48,11 +48,13 @@ done
 # system-software-install), Photos (shotwell), Safari, System Settings
 # (preferences, preferences-system, application-default-icon), Calculator
 # (calc), Disk Utility (gnome-disks) and the iMac (computer), both with the
-# Apple logo. Without them, Mint-Y, which the theme then inherits from, gives
-# Linux Mint's icons and logo. kintsugios-mac-extras has the same list.
+# Apple logo, QuickTime Player (smplayer), Safari again (web-browser), Mail
+# (internet-mail), Maps (gnome-maps) and Preview (eog). Without them, Cutefish
+# and Mint-Y, which the theme then inherits from, give their icons and logo.
+# kintsugios-mac-extras has the same list.
 APPLE_LOOKALIKES=(start-here start-here-symbolic folder-apple folder-apple-symbolic file-manager
   softwarecenter system-software-install shotwell safari preferences preferences-system
-  application-default-icon calc gnome-disks computer)
+  application-default-icon calc gnome-disks computer smplayer web-browser internet-mail gnome-maps eog)
 THEMES=("${SHARE}/icons/MacTahoe" "${SHARE}/icons/MacTahoe-light" "${SHARE}/icons/MacTahoe-dark")
 for theme in "${THEMES[@]}"; do
   for name in "${APPLE_LOOKALIKES[@]}"; do
@@ -63,7 +65,7 @@ for theme in "${THEMES[@]}"; do
   # Everything that pointed to them, also through other links. The light and
   # dark variants link into the base theme, so this runs after it.
   find "${theme}" -xtype l -delete
-  sed -i 's/^Inherits=.*/Inherits=Mint-Y,Adwaita,hicolor/' "${theme}/index.theme"
+  sed -i 's/^Inherits=.*/Inherits=Cutefish,Mint-Y,Adwaita,hicolor/' "${theme}/index.theme"
 done
 for name in "${APPLE_LOOKALIKES[@]}" nemo mintinstall; do
   if find -L "${THEMES[@]}" -path '*/apps*' -name "${name}.svg" -print -quit | grep -q .; then
@@ -71,6 +73,14 @@ for name in "${APPLE_LOOKALIKES[@]}" nemo mintinstall; do
     exit 1
   fi
 done
+
+# Cutefish's desktop puts a white plate under every app icon that the chosen theme does not have
+# itself, so inheriting is not enough for its own programs. office-calendar is Cutefish's because
+# it shows today's date. Where Cutefish is not installed the links lead nowhere, the icon cache
+# leaves them out and Mint-Y's icons are used.
+CUTEFISH_ICONS=(cutefish-application-plate system-file-manager preferences-system cutefish-clock
+  accessories-calculator cutefish-overview cutefish-preview gnome-disks office-calendar
+  multimedia-video-player cutefish-music cutefish-voice-memos)
 
 # Our icons. Under the names of Mint's icons they win over Mint's own without
 # changing a file of a package: the logo of the global menu, the installer, the
@@ -80,6 +90,9 @@ for theme in "${THEMES[@]}"; do
   install -m 644 "${DATA}/icons/kintsugios-installer.svg" "${theme}/apps/scalable/live-installer.svg"
   install -m 644 "${DATA}/icons/kintsugios-software.svg" "${theme}/apps/scalable/mintinstall.svg"
   install -m 644 "${DATA}/icons/kintsugios-music.svg" "${theme}/apps/scalable/sidra.svg"
+  for name in "${CUTEFISH_ICONS[@]}"; do
+    ln -sf "/usr/share/icons/Cutefish/apps/scalable/${name}.svg" "${theme}/apps/scalable/${name}.svg"
+  done
   # The package's trigger makes the cache on the installed system
   rm -f "${theme}/icon-theme.cache"
 done

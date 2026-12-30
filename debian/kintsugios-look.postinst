@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+# Some of the icons are links to Cutefish's. A cache made while Cutefish's icons
+# were missing or older would not have them.
+if [ "$1" = triggered ] && command -v gtk-update-icon-cache >/dev/null; then
+    for theme in MacTahoe MacTahoe-light MacTahoe-dark; do
+        gtk-update-icon-cache --force --quiet "/usr/share/icons/$theme" || true
+    done
+fi
+#DEBHELPER#

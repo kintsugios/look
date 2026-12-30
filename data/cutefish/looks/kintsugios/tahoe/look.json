@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "name": "KintsugiOS",
+  "description": "Clear glass like macOS Tahoe: a clear dock with round corners, a Control Center of separate modules, and the volume under its menu bar item.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "dock": {
+    "material": {
+      "blur": [0.8, 1.6, 6],
+      "refraction": [40, 40, 12],
+      "chroma": 0.01,
+      "saturation": [1.5, 1.4, 1.2],
+      "rim": 0.6,
+      "rim_style": "reflection",
+      "bevel": 16,
+      "profile": 2.2,
+      "tint_light": [[1, 1, 1, 0.1], [1, 1, 1, 0.24], [1, 1, 1, 0.6]],
+      "tint_dark": [[0.06, 0.06, 0.07, 0.1], [0.06, 0.06, 0.07, 0.3], [0.06, 0.06, 0.07, 0.6]]
+    },
+    "radius": 0.38
+  },
+  "dock_tooltip": {
+    "material": {
+      "blur": 3,
+      "refraction": 24,
+      "rim": 0.3,
+      "bevel": 10,
+      "tint_light": [0.96, 0.96, 0.97, 0.6],
+      "tint_dark": [0.18, 0.18, 0.19, 0.6]
+    },
+    "radius": 12
+  },
+  "menubar_panel": {
+    "material": {
+      "blur": 5.5,
+      "refraction": 60,
+      "chroma": 0.01,
+      "saturation": 1.5,
+      "rim": 0.5,
+      "rim_style": "reflection",
+      "bevel": 18,
+      "profile": 2.2,
+      "tint_light": [0.97, 0.97, 0.98, 0.58],
+      "tint_dark": [0.13, 0.13, 0.14, 0.58]
+    },
+    "radius": 20
+  },
+  "controlcenter": {
+    "material": {
+      "blur": 5,
+      "refraction": 60,
+      "chroma": 0.01,
+      "saturation": 1.5,
+      "rim": 0.6,
+      "rim_style": "reflection",
+      "bevel": 18,
+      "profile": 2.2,
+      "tint_light": [0.97, 0.97, 0.98, 0.58],
+      "tint_dark": [0.16, 0.16, 0.17, 0.55]
+    },
+    "radius": 24,
+    "modules": "separate",
+    "details": "from_module",
+    "knob": "lens",
+    "module": {
+      "blur": 3.5,
+      "refraction": 48,
+      "bevel": 14,
+      "tint_light": [0.98, 0.98, 0.99, 0.48],
+      "tint_dark": [0.18, 0.18, 0.19, 0.42]
+    },
+    "module_radius": 22,
+    "media_radius": 26,
+    "frost": { "blur": 1.5, "spread": 130, "shade": 0.04 },
+    "presence": {
+      "open": { "stiffness": 28, "duration": 380 },
+      "close": { "stiffness": 34, "duration": 260 },
+      "tint": 1.6,
+      "swell": -0.03,
+      "rise": 4
+    }
+  },
+  "osd": {
+    "material": {
+      "blur": 4,
+      "refraction": 48,
+      "chroma": 0.01,
+      "saturation": 1.5,
+      "rim": 0.6,
+      "rim_style": "reflection",
+      "bevel": 14,
+      "tint_light": [0.98, 0.98, 0.99, 0.5],
+      "tint_dark": [0.18, 0.18, 0.19, 0.45]
+    },
+    "radius": 22,
+    "position": "bar_item",
+    "presence": {
+      "open": { "stiffness": 28, "duration": 340 },
+      "close": { "stiffness": 34, "duration": 260 },
+      "swell": -0.03,
+      "rise": 4
+    }
+  }
+}

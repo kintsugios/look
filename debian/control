@@ -9,18 +9,45 @@ Rules-Requires-Root: no
 Package: kintsugios-look
 Architecture: all
 Depends: ${misc:Depends},
+         cutefish-icon-theme | mint-y-icons,
+         fonts-inter,
+         gtk-update-icon-cache,
+         python3,
+         systemd
+Recommends: kintsugios-boot-screen
+Description: look of KintsugiOS
+ The MacTahoe theme and icons, the WhiteSur cursors, the wallpaper and
+ KintsugiOS's icons. For the Cutefish desktop also a look pack with clear glass
+ and the defaults of new users. "kintsugios-look apply" gives it to users that
+ already exist and keeps what they have chosen themselves.
+ .
+ No Apple graphics are included.
+
+Package: kintsugios-look-cinnamon
+Architecture: all
+Depends: ${misc:Depends},
          cinnamon,
          cinnamon-kintsugi-addons,
-         fonts-inter,
+         kintsugios-look (= ${binary:Version}),
          mint-y-icons,
          nemo,
-         plymouth,
-         plymouth-label,
          slick-greeter
-Description: look and default settings of KintsugiOS
- The MacTahoe theme and icons, the WhiteSur cursors, the wallpaper, KintsugiOS's
- icons and its boot screen, and the defaults of new users: the menu bar at the
- top, the dock, the window buttons on the left, the Inter font.
+Breaks: kintsugios-look (<< 0.2.0)
+Replaces: kintsugios-look (<< 0.2.0)
+Description: KintsugiOS defaults for the Cinnamon desktop
+ The menu bar at the top, the dock, the window buttons on the left, the theme,
+ the font and the wallpaper as defaults of new users of Cinnamon, and the same
+ look for the login screen of Linux Mint.
  .
- The defaults only apply where a user has not chosen something else. No Apple
- graphics are included.
+ The defaults only apply where a user has not chosen something else.
+
+Package: kintsugios-boot-screen
+Architecture: all
+Depends: ${misc:Depends},
+         plymouth,
+         plymouth-label
+Breaks: kintsugios-look (<< 0.2.0)
+Replaces: kintsugios-look (<< 0.2.0)
+Description: boot screen of KintsugiOS
+ A Plymouth theme with the logo of KintsugiOS and a progress bar. It becomes the
+ boot screen when the package is installed for the first time.
