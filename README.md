@@ -1,60 +1,58 @@
 # kintsugios-look
 
-So sieht KintsugiOS aus: Theme, Icons, Mauszeiger, Hintergrundbild, Boot-Bildschirm und die
-Voreinstellungen neuer Benutzer. Vorbild ist macOS Tahoe, **Apple-Grafiken sind nicht enthalten**.
+What KintsugiOS looks like: theme, icons, pointer, wallpaper, boot screen and the defaults of new
+users. The model is macOS Tahoe; **Apple's artwork is not included**.
 
-| Paket | Inhalt |
+| Package | Contents |
 |---|---|
-| `kintsugios-look` | Theme, Icons, Mauszeiger, Hintergrundbild, dazu für den Cutefish-Desktop der Look und die Voreinstellungen. Braucht kein Cinnamon |
-| `kintsugios-boot-screen` | Boot-Bildschirm (Plymouth), kommt als Empfehlung mit |
-| `kintsugios-look-cinnamon` | Voreinstellungen für Cinnamon und Mints Anmeldebildschirm |
+| `kintsugios-look` | theme, icons, pointer and wallpaper, and for the Cutefish desktop the look and the defaults. Needs no Cinnamon |
+| `kintsugios-boot-screen` | boot screen (Plymouth), comes along as a recommendation |
+| `kintsugios-look-cinnamon` | defaults for Cinnamon and Mint's login screen |
 
-Die Pakete werden vom [iso-builder](https://github.com/kintsugios/iso-builder) gebaut und in das ISO
-aufgenommen.
+The packages are in the ISO of KintsugiOS and in its [apt repository](https://github.com/kintsugios/apt).
 
-## Aussehen einschalten
+## Switch the look on
 
-Neue Benutzer bekommen es von selbst. Wer schon ein Konto hat, startet im angemeldeten
-Cutefish-Desktop, ohne `sudo`:
+New users get it by themselves. If you already have an account, run this in the Cutefish desktop you
+are logged in to, without `sudo`:
 
 ```sh
-kintsugios-look apply           # einschalten, wirkt sofort
-kintsugios-look apply --force   # auch Werte ändern, die du selbst gewählt hast
-kintsugios-look reset           # vorherige Werte zurückholen
+kintsugios-look apply           # switch it on, works at once
+kintsugios-look apply --force   # also change values you chose yourself
+kintsugios-look reset           # bring the previous values back
 ```
 
-`apply` ändert nur, was noch auf Cutefishs Voreinstellung steht, und sagt, was es stehen lässt. Die
-angehefteten Programme im Dock ändert es nie. Vor dem Entfernen des Pakets `reset` ausführen.
+`apply` only changes what is still at Cutefish's default, and says what it leaves alone. It never
+changes the programs pinned to the dock. Run `reset` before you remove the package.
 
-## Was wo liegt
+## What is where
 
-| Teil | Wo |
+| Part | Where |
 |---|---|
-| MacTahoe-Theme und -Icons, WhiteSur-Mauszeiger | [`tools/make-theme.sh`](tools/make-theme.sh) lädt sie beim Bauen, fest auf einen Commit und per sha256 geprüft, und entfernt die Icons, die Apples nachbilden |
-| Eigene Icons, Hintergrundbild, Boot-Bildschirm | [`data/`](data), gezeichnet von [`tools/generate.py`](tools/generate.py): nach einer Änderung von Hand ausführen und die Ergebnisse einchecken |
-| Cutefish: Glas von Dock, Menüs und Kontrollzentrum | [`look.json`](data/cutefish/looks/kintsugios/tahoe/look.json), Regeln in [cutefishos/looks](https://github.com/cutefishos/looks) |
-| Cutefish: Voreinstellungen neuer Benutzer | [`data/cutefish/skel`](data/cutefish/skel/.config/cutefish); dieselben Werte stehen in [`bin/kintsugios-look`](bin/kintsugios-look) |
-| Cinnamon: Menüleiste, Dock, Schrift, Fensterknöpfe | [`zz_kintsugios-desktop.gschema.override`](data/schemas/zz_kintsugios-desktop.gschema.override) |
-| Cinnamon: Hintergrundbild, Anmeldebildschirm von Mint | [`zz_kintsugios-look.gschema.override`](data/schemas/zz_kintsugios-look.gschema.override) |
+| MacTahoe theme and icons, WhiteSur pointers | [`tools/make-theme.sh`](tools/make-theme.sh) downloads them when building, pinned to a commit and checked by sha256, and removes the icons that imitate Apple's |
+| Own icons, wallpaper, boot screen | [`data/`](data), drawn by [`tools/generate.py`](tools/generate.py): run it by hand after a change and commit the results |
+| Cutefish: glass of the dock, menus and control center | [`look.json`](data/cutefish/looks/kintsugios/tahoe/look.json), rules in [cutefishos/looks](https://github.com/cutefishos/looks) |
+| Cutefish: defaults of new users | [`data/cutefish/skel`](data/cutefish/skel/.config/cutefish); the same values are in [`bin/kintsugios-look`](bin/kintsugios-look) |
+| Cinnamon: menu bar, dock, font, window buttons | [`zz_kintsugios-desktop.gschema.override`](data/schemas/zz_kintsugios-desktop.gschema.override) |
+| Cinnamon: wallpaper, Mint's login screen | [`zz_kintsugios-look.gschema.override`](data/schemas/zz_kintsugios-look.gschema.override) |
 
-Die Voreinstellungen gelten nur, wo ein Benutzer nichts anderes gewählt hat. `zz_` sorgt dafür, dass
-sie nach denen von Mint gelesen werden.
+The defaults only apply where a user has not chosen anything else. `zz_` makes sure that they are read
+after Mint's.
 
-Die eigenen Icons liegen unter den Namen von Mints Icons im MacTahoe-Theme. So gewinnen sie, ohne eine
-Datei eines anderen Pakets zu ändern. Cutefishs eigene Programme zeigen Cutefishs Icons: Das Theme
-verlinkt sie, sonst legt der Desktop eine weiße Platte darunter.
+The own icons are in the MacTahoe theme under the names of Mint's icons. So they win without changing a
+file of another package. Cutefish's own programs show Cutefish's icons: the theme links to them,
+otherwise the desktop puts a white plate behind them.
 
-## Bauen
+## Build
 
 ```sh
-tools/build-deb.sh          # nach build/, braucht Internet
+tools/build-deb.sh          # into build/, needs the internet
 ```
 
-Die Liste `APPLE_LOOKALIKES` und der Commit des Icon-Themes müssen zu
-[mac-extras](https://github.com/kintsugios/mac-extras) passen: Das holt genau diese Icons auf Wunsch
-zurück.
+The list `APPLE_LOOKALIKES` and the commit of the icon theme must match
+[mac-extras](https://github.com/kintsugios/mac-extras), which brings back exactly these icons on request.
 
-## Lizenzen
+## Licenses
 
-MacTahoe-gtk-theme: MIT. MacTahoe-icon-theme und WhiteSur-cursors: GPL-3.0. Alle von
-[vinceliuice](https://github.com/vinceliuice), die Lizenztexte liegen im Paket.
+Our own part: BSD-3-Clause. MacTahoe-gtk-theme: MIT. MacTahoe-icon-theme and WhiteSur-cursors: GPL-3.0.
+Those three are by [vinceliuice](https://github.com/vinceliuice); their license texts are in the package.
