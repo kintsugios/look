@@ -49,12 +49,14 @@ done
 # (preferences, preferences-system, application-default-icon), Calculator
 # (calc), Disk Utility (gnome-disks) and the iMac (computer), both with the
 # Apple logo, QuickTime Player (smplayer), Safari again (web-browser), Mail
-# (internet-mail), Maps (gnome-maps) and Preview (eog). Without them, Cutefish
+# (internet-mail), Maps (gnome-maps), Preview (eog) and Activity Monitor
+# (utilities-system-monitor). Without them, Cutefish
 # and Mint-Y, which the theme then inherits from, give their icons and logo.
 # kintsugios-mac-extras has the same list.
 APPLE_LOOKALIKES=(start-here start-here-symbolic folder-apple folder-apple-symbolic file-manager
   softwarecenter system-software-install shotwell safari preferences preferences-system
-  application-default-icon calc gnome-disks computer smplayer web-browser internet-mail gnome-maps eog)
+  application-default-icon calc gnome-disks computer smplayer web-browser internet-mail gnome-maps eog
+  utilities-system-monitor)
 THEMES=("${SHARE}/icons/MacTahoe" "${SHARE}/icons/MacTahoe-light" "${SHARE}/icons/MacTahoe-dark")
 for theme in "${THEMES[@]}"; do
   for name in "${APPLE_LOOKALIKES[@]}"; do
@@ -80,7 +82,7 @@ done
 # leaves them out and Mint-Y's icons are used.
 CUTEFISH_ICONS=(cutefish-application-plate system-file-manager preferences-system cutefish-clock
   accessories-calculator cutefish-overview cutefish-preview gnome-disks office-calendar
-  multimedia-video-player cutefish-music cutefish-voice-memos)
+  multimedia-video-player cutefish-music cutefish-voice-memos utilities-system-monitor)
 
 # Our icons. Under the names of Mint's icons they win over Mint's own without
 # changing a file of a package: the logo of the global menu, the installer, the
