@@ -23,7 +23,7 @@ build() {   # $1 = source tree, $2 = output directory
 if [[ "${INSIDE_CONTAINER:-}" == 1 ]] || command -v dh >/dev/null; then
     if ! command -v dh >/dev/null; then
         apt-get update -q >&2
-        DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends debhelper curl ca-certificates >&2
+        DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends debhelper curl ca-certificates gtk-update-icon-cache xz-utils >&2
     fi
     build "$SRC" "$OUT"
 else
