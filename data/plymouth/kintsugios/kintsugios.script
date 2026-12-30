@@ -1,0 +1,66 @@
+# KintsugiOS Plymouth theme
+# White logo on black with a thin white progress bar, like a Mac
+
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+
+center_x = Window.GetX() + Window.GetWidth() / 2;
+center_y = Window.GetY() + Window.GetHeight() / 2;
+
+logo.image = Image("logo.png");
+logo.sprite = Sprite(logo.image);
+logo.x = center_x - logo.image.GetWidth() / 2;
+logo.y = center_y - logo.image.GetHeight() / 2 - 30;
+logo.sprite.SetPosition(logo.x, logo.y, 1);
+
+bar_bg.image = Image("bar-background.png");
+bar_bg.sprite = Sprite(bar_bg.image);
+bar_bg.x = center_x - bar_bg.image.GetWidth() / 2;
+bar_bg.y = logo.y + logo.image.GetHeight() + 70;
+bar_bg.sprite.SetPosition(bar_bg.x, bar_bg.y, 1);
+
+bar.original = Image("bar.png");
+bar.sprite = Sprite();
+bar.sprite.SetPosition(bar_bg.x, bar_bg.y, 2);
+
+fun progress_callback(duration, progress) {
+  w = Math.Int(bar.original.GetWidth() * progress);
+  if (w < 1) w = 1;
+  bar.sprite.SetImage(bar.original.Scale(w, bar.original.GetHeight()));
+}
+Plymouth.SetBootProgressFunction(progress_callback);
+
+# Password prompt, e.g. for an encrypted disk (LUKS)
+prompt.sprite = Sprite();
+bullets.sprite = Sprite();
+
+fun display_password_callback(prompt_text, bullet_count) {
+  prompt.image = Image.Text(prompt_text, 1, 1, 1);
+  prompt.sprite.SetImage(prompt.image);
+  prompt.sprite.SetPosition(center_x - prompt.image.GetWidth() / 2, bar_bg.y + 30, 3);
+  prompt.sprite.SetOpacity(1);
+
+  s = "";
+  for (i = 0; i < bullet_count; i++) s = s + "•";
+  if (bullet_count == 0) s = " ";
+  bullets.image = Image.Text(s, 1, 1, 1);
+  bullets.sprite.SetImage(bullets.image);
+  bullets.sprite.SetPosition(center_x - bullets.image.GetWidth() / 2, bar_bg.y + 56, 3);
+  bullets.sprite.SetOpacity(1);
+}
+Plymouth.SetDisplayPasswordFunction(display_password_callback);
+
+fun display_normal_callback() {
+  prompt.sprite.SetOpacity(0);
+  bullets.sprite.SetOpacity(0);
+}
+Plymouth.SetDisplayNormalFunction(display_normal_callback);
+
+# Show messages (e.g. file system check) at the bottom
+message.sprite = Sprite();
+fun message_callback(text) {
+  message.image = Image.Text(text, 0.6, 0.58, 0.55);
+  message.sprite.SetImage(message.image);
+  message.sprite.SetPosition(center_x - message.image.GetWidth() / 2, Window.GetY() + Window.GetHeight() - 60, 3);
+}
+Plymouth.SetMessageFunction(message_callback);

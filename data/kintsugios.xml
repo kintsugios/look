@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<!DOCTYPE wallpapers SYSTEM "cinnamon-wp-list.dtd">
+<wallpapers>
+  <wallpaper deleted="false">
+    <name>KintsugiOS Glass</name>
+    <filename>/usr/share/backgrounds/kintsugios/kintsugios-glass.jpg</filename>
+    <options>zoom</options>
+    <artist>KintsugiOS</artist>
+  </wallpaper>
+</wallpapers>

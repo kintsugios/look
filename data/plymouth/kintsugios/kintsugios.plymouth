@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=KintsugiOS
+Description=White logo on black with a thin progress bar
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/kintsugios
+ScriptFile=/usr/share/plymouth/themes/kintsugios/kintsugios.script

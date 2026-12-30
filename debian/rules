@@ -1,0 +1,6 @@
+#!/usr/bin/make -f
+%:
+	dh $@ --buildsystem=none
+
+override_dh_auto_install:
+	tools/make-theme.sh debian/kintsugios-look

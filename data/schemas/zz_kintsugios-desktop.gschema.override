@@ -1,0 +1,42 @@
+# Added by KintsugiOS
+[org.cinnamon]
+panels-enabled=['1:0:top']
+panels-height=['1:28']
+panel-zone-icon-sizes='[{"left":0,"center":0,"right":16,"panelId":1}]'
+panel-zone-symbolic-icon-sizes='[{"left":28,"center":28,"right":16,"panelId":1}]'
+enabled-applets=['panel1:left:0:menu@cinnamon.org', 'panel1:left:1:global-menu@kintsugios', 'panel1:right:0:systray@cinnamon.org', 'panel1:right:1:xapp-status@cinnamon.org', 'panel1:right:2:removable-drives@cinnamon.org', 'panel1:right:3:input-menu@kintsugios', 'panel1:right:4:network@cinnamon.org', 'panel1:right:5:sound@cinnamon.org', 'panel1:right:6:power@cinnamon.org', 'panel1:right:7:notifications@cinnamon.org', 'panel1:right:8:search@kintsugios', 'panel1:right:9:calendar@cinnamon.org']
+enabled-extensions=['launchpad@kintsugios', 'dock@kintsugios', 'window-glass@kintsugios', 'mac-keys@kintsugios', 'lock-screen@kintsugios', 'cutefish-apps@kintsugios']
+
+[org.cinnamon.theme]
+name='MacTahoe-Dark'
+
+[org.cinnamon.desktop.interface]
+keyboard-layout-show-flags=true
+gtk-theme='MacTahoe-Dark'
+icon-theme='MacTahoe-dark'
+cursor-theme='WhiteSur-cursors'
+font-name='Inter 10'
+
+[org.cinnamon.desktop.wm.preferences]
+button-layout='close,minimize,maximize:'
+theme='MacTahoe-Dark'
+titlebar-font='Inter Bold 10'
+
+[org.gnome.desktop.interface]
+gtk-theme='MacTahoe-Dark'
+icon-theme='MacTahoe-dark'
+cursor-theme='WhiteSur-cursors'
+font-name='Inter 10'
+document-font-name='Inter 10'
+color-scheme='prefer-dark'
+
+[org.gnome.desktop.wm.preferences]
+button-layout='close,minimize,maximize:'
+theme='MacTahoe-Dark'
+titlebar-font='Inter Bold 10'
+
+# Super+Space opens the search, like Cmd+Space on a Mac; switching the
+# keyboard layout keeps the XF86Keyboard key
+[org.cinnamon.desktop.keybindings.wm]
+switch-input-source=['XF86Keyboard']
+switch-input-source-backward=['<Shift>XF86Keyboard']

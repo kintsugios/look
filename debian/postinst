@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+    theme=/usr/share/plymouth/themes/kintsugios/kintsugios.plymouth
+    update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth "$theme" 200
+    # Not again after an update: somebody may have chosen another boot screen
+    [ -n "$2" ] || update-alternatives --set default.plymouth "$theme"
+    # The boot screen is part of the initramfs
+    dpkg-trigger --no-await update-initramfs || true
+fi
+#DEBHELPER#

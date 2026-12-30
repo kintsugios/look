@@ -1,0 +1,18 @@
+# Added by KintsugiOS
+[org.cinnamon.desktop.background]
+picture-uri='file:///usr/share/backgrounds/kintsugios/kintsugios-glass.jpg'
+picture-options='zoom'
+
+[org.gnome.desktop.background]
+picture-uri='file:///usr/share/backgrounds/kintsugios/kintsugios-glass.jpg'
+
+[org.nemo.desktop]
+font='Inter 10'
+
+[x.dm.slick-greeter]
+background='/usr/share/backgrounds/kintsugios/kintsugios-glass.jpg'
+theme-name='MacTahoe-Dark'
+icon-theme-name='MacTahoe-dark'
+cursor-theme-name='WhiteSur-cursors'
+font-name='Inter 11'
+draw-grid=false

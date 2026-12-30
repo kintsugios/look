@@ -1,0 +1,26 @@
+Source: kintsugios-look
+Section: x11
+Priority: optional
+Maintainer: Christian Manivong <13945902+chrismanivong@users.noreply.github.com>
+Build-Depends: ca-certificates, curl, debhelper-compat (= 13), xz-utils
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: kintsugios-look
+Architecture: all
+Depends: ${misc:Depends},
+         cinnamon,
+         cinnamon-kintsugi-addons,
+         fonts-inter,
+         mint-y-icons,
+         nemo,
+         plymouth,
+         plymouth-label,
+         slick-greeter
+Description: look and default settings of KintsugiOS
+ The MacTahoe theme and icons, the WhiteSur cursors, the wallpaper, KintsugiOS's
+ icons and its boot screen, and the defaults of new users: the menu bar at the
+ top, the dock, the window buttons on the left, the Inter font.
+ .
+ The defaults only apply where a user has not chosen something else. No Apple
+ graphics are included.
