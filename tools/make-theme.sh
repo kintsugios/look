@@ -97,6 +97,10 @@ for theme in "${THEMES[@]}"; do
   rm -f "${theme}/icon-theme.cache"
 done
 
+# For the menu bar of Cutefish, whatever icon theme is chosen
+install -D -m 644 "${DATA}/icons/kintsugios-logo-symbolic.svg" \
+  "${SHARE}/icons/hicolor/scalable/apps/kintsugios-logo-symbolic.svg"
+
 cp -r "${SRC}/WhiteSur-cursors/dist" "${SHARE}/icons/WhiteSur-cursors"
 [ -d "${SHARE}/icons/WhiteSur-cursors/cursors" ] || { echo >&2 "The WhiteSur cursors are missing"; exit 1; }
 

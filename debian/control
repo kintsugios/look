@@ -12,6 +12,7 @@ Depends: ${misc:Depends},
          cutefish-icon-theme | mint-y-icons,
          fonts-inter,
          gtk-update-icon-cache,
+         hicolor-icon-theme,
          python3,
          systemd
 Recommends: kintsugios-boot-screen
