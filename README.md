@@ -1,35 +1,33 @@
 # kintsugios-look
 
-So sieht KintsugiOS aus: Theme, Icons, Mauszeiger, Hintergrundbild, Boot-Bildschirm und die
-Voreinstellungen neuer Benutzer. Vorbild ist macOS Tahoe, **Apple-Grafiken sind nicht enthalten**.
+What KintsugiOS looks like: theme, icons, pointer, wallpaper, boot screen and the defaults of new
+users. The model is macOS Tahoe; **Apple's artwork is not included**.
 
-Das Paket wird vom [iso-builder](https://github.com/kintsugios/iso-builder) gebaut und in das ISO
-aufgenommen.
+This branch is the edition for Cinnamon. The one for the Cutefish desktop is the branch `cutefish`.
 
-| Teil | Wo |
+| Part | Where |
 |---|---|
-| MacTahoe-Theme und -Icons, WhiteSur-Mauszeiger | [`tools/make-theme.sh`](tools/make-theme.sh) lädt sie beim Bauen, fest auf einen Commit und per sha256 geprüft, und entfernt die Icons, die Apples nachbilden |
-| Eigene Icons, Hintergrundbild, Boot-Bildschirm | [`data/`](data), gezeichnet von [`tools/generate.py`](tools/generate.py): nach einer Änderung von Hand ausführen und die Ergebnisse einchecken |
-| Menüleiste, Dock, Schrift, Fensterknöpfe | [`zz_kintsugios-desktop.gschema.override`](data/schemas/zz_kintsugios-desktop.gschema.override) |
-| Hintergrundbild, Anmeldebildschirm von Mint | [`zz_kintsugios-look.gschema.override`](data/schemas/zz_kintsugios-look.gschema.override) |
+| MacTahoe theme and icons, WhiteSur pointers | [`tools/make-theme.sh`](tools/make-theme.sh) downloads them when building, pinned to a commit and checked by sha256, and removes the icons that imitate Apple's |
+| Own icons, wallpaper, boot screen | [`data/`](data), drawn by [`tools/generate.py`](tools/generate.py): run it by hand after a change and commit the results |
+| Menu bar, dock, font, window buttons | [`zz_kintsugios-desktop.gschema.override`](data/schemas/zz_kintsugios-desktop.gschema.override) |
+| Wallpaper, Mint's login screen | [`zz_kintsugios-look.gschema.override`](data/schemas/zz_kintsugios-look.gschema.override) |
 
-Die Voreinstellungen gelten nur, wo ein Benutzer nichts anderes gewählt hat. `zz_` sorgt dafür, dass
-sie nach denen von Mint gelesen werden.
+The defaults only apply where a user has not chosen anything else. `zz_` makes sure that they are read
+after Mint's.
 
-Die eigenen Icons liegen unter den Namen von Mints Icons im MacTahoe-Theme. So gewinnen sie, ohne eine
-Datei eines anderen Pakets zu ändern.
+The own icons are in the MacTahoe theme under the names of Mint's icons. So they win without changing a
+file of another package.
 
-## Bauen
+## Build
 
 ```sh
-tools/build-deb.sh          # nach build/, braucht Internet
+tools/build-deb.sh          # into build/, needs the internet
 ```
 
-Die Liste `APPLE_LOOKALIKES` und der Commit des Icon-Themes müssen zu
-[mac-extras](https://github.com/kintsugios/mac-extras) passen: Das holt genau diese Icons auf Wunsch
-zurück.
+The list `APPLE_LOOKALIKES` and the commit of the icon theme must match
+[mac-extras](https://github.com/kintsugios/mac-extras), which brings back exactly these icons on request.
 
-## Lizenzen
+## Licenses
 
-MacTahoe-gtk-theme: MIT. MacTahoe-icon-theme und WhiteSur-cursors: GPL-3.0. Alle von
-[vinceliuice](https://github.com/vinceliuice), die Lizenztexte liegen im Paket.
+Our own part: BSD-3-Clause. MacTahoe-gtk-theme: MIT. MacTahoe-icon-theme and WhiteSur-cursors: GPL-3.0.
+Those three are by [vinceliuice](https://github.com/vinceliuice); their license texts are in the package.
