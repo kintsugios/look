@@ -16,6 +16,8 @@ Depends: ${misc:Depends},
          python3,
          systemd
 Recommends: kintsugios-boot-screen
+Breaks: kintsugios-look-cinnamon (<< 0.2.4)
+Replaces: kintsugios-look-cinnamon (<< 0.2.4)
 Description: look of KintsugiOS
  The MacTahoe theme and icons, the WhiteSur cursors, the wallpaper and
  KintsugiOS's icons. For the Cutefish desktop also a look pack with clear glass
