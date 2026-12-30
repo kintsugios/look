@@ -7,4 +7,11 @@ if [ "$1" = triggered ] && command -v gtk-update-icon-cache >/dev/null; then
         gtk-update-icon-cache --force --quiet "/usr/share/icons/$theme" || true
     done
 fi
+# The name people see, in Settings for example. ID and the rest stay, as Mint's
+# update manager and software sources read them. The trigger brings the name back
+# after an update of base-files.
+if { [ "$1" = configure ] || [ "$1" = triggered ]; } && [ -f /usr/lib/os-release ]; then
+    version=$(. /usr/lib/os-release && echo "${VERSION_ID:-}")
+    sed -i "s/^PRETTY_NAME=.*/PRETTY_NAME=\"KintsugiOS${version:+ $version}\"/" /usr/lib/os-release
+fi
 #DEBHELPER#
