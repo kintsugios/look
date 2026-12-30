@@ -1,3 +1,10 @@
+kintsugios-look (0.2.2) resolute; urgency=medium
+
+  * The wallpaper on the login screen before the first login, too.
+  * Mint's new terminal in the dock.
+
+ -- Christian Manivong <13945902+chrismanivong@users.noreply.github.com>  Wed, 30 Dec 2026 14:10:00 +0100
+
 kintsugios-look (0.2.1) resolute; urgency=medium
 
   * The logo also as kintsugios-logo-symbolic, for Cutefish's menu bar.

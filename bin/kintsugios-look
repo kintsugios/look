@@ -24,7 +24,7 @@ DOCK = ("org.cutefish.Dock", "/Dock", "org.cutefish.Dock")
 # The values must be the same as in /etc/skel/.config/cutefish.
 APPEARANCE_VALUES = [
     ("look", "Glas (Look)", "setLook", "s", "", LOOK),
-    ("wallpaper", "Hintergrundbild", "setWallpaper", "s", f"{BACKGROUNDS}/default.jpg",
+    ("wallpaper", "Hintergrundbild", "setWallpaper", "s", f"{BACKGROUNDS}/default.cutefish.jpg",
      f"{BACKGROUNDS}/kintsugios-glass.jpg"),
     ("iconTheme", "Icons", "setIconTheme", "s", "Cutefish", "MacTahoe"),
     ("cursorTheme", "Mauszeiger", "setCursorTheme", "s", "default", "WhiteSur-cursors"),
