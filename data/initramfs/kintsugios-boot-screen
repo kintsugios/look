@@ -1,0 +1,37 @@
+#!/bin/sh
+# initramfs-tools hook: gives the boot screen in the initramfs KintsugiOS's
+# font and the texts of the system's language. There is no gettext that early.
+# After the hook of plymouth, which copies the theme.
+PREREQ="plymouth"
+case "$1" in prereqs) echo "$PREREQ"; exit 0 ;; esac
+
+script="$DESTDIR/usr/share/plymouth/themes/kintsugios/kintsugios.script"
+[ -f "$script" ] || exit 0
+
+font=/usr/share/fonts/opentype/inter/Inter-Regular.otf
+if [ -e "$font" ]; then
+    mkdir -p "$DESTDIR${font%/*}"
+    cp "$font" "$DESTDIR$font"
+    fc-cache -s -y "$DESTDIR" >/dev/null 2>&1 || true
+fi
+
+LANG=
+[ ! -r /etc/default/locale ] || . /etc/default/locale
+put() { # <name of the text> <text>
+    sed -i -e "s|\"[^\"]*\";  # text:$1\$|\"$2\";  # text:$1|" "$script"
+}
+texts() { put password "$1"; put new "$2"; put again "$3"; put hint "$4"; }
+case "$LANG" in
+    de*) texts "Passwort eingeben" "Neues Passwort" "Passwort wiederholen" \
+        "Passwort vergessen? Geben Sie Ihren Wiederherstellungsschlüssel ein." ;;
+    es*) texts "Introducir contraseña" "Contraseña nueva" "Repetir contraseña" \
+        "¿Has olvidado la contraseña? Introduce tu clave de recuperación." ;;
+    fr*) texts "Saisir le mot de passe" "Nouveau mot de passe" "Répéter le mot de passe" \
+        "Mot de passe oublié ? Saisissez votre clé de secours." ;;
+    it*) texts "Inserisci la password" "Nuova password" "Ripeti la password" \
+        "Password dimenticata? Inserisci la chiave di recupero." ;;
+    nl*) texts "Voer wachtwoord in" "Nieuw wachtwoord" "Herhaal wachtwoord" \
+        "Wachtwoord vergeten? Voer je herstelsleutel in." ;;
+    pt*) texts "Digite a senha" "Nova senha" "Repita a senha" \
+        "Esqueceu a senha? Digite sua chave de recuperação." ;;
+esac

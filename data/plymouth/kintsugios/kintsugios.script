@@ -30,36 +30,210 @@ fun progress_callback(duration, progress) {
 }
 Plymouth.SetBootProgressFunction(progress_callback);
 
-# Password prompt, e.g. for an encrypted disk (LUKS)
+# Who logs in, when the disk is encrypted: picture, name and password, like on a
+# Mac. The package kintsugios-encryption asks and sends messages:
+#   kintsugios:user:<number>:<login name>:<full name>
+#   kintsugios:choose:<number>     several users, this one is marked
+#   kintsugios:password:<number>   the password of this one is asked for
+#   kintsugios:new:<number>, kintsugios:again:<number>   a new password, twice
+#   kintsugios:checking, kintsugios:wrong
+#   kintsugios:hint                there is a recovery key
+# The hook of this package writes the text of the system's language into the
+# copy of this file in the initramfs, by the name in the comment.
+text_password = "Enter Password";  # text:password
+
+text_new = "New Password";  # text:new
+text_again = "Repeat Password";  # text:again
+text_hint = "Forgot your password? Enter your recovery key.";  # text:hint
+
+# Drawn at twice the size: a Retina display shows all of it
+size = 1;
+if (Window.GetHeight() >= 1400) size = 2;
+font = "Inter " + (11 * size);
+name_font = "Inter " + (13 * size);
+initial_font = "Inter " + (30 * size);
+
+# Known here first, or the functions below would each have their own
+users[0].name = 0;
+login.shown = 0;
+login.count = 0;
+login.chosen = 1;
+login.shake = 0;
+login.top = center_y - 90 * size;
+picture_width = 88 * size;
+picture_step = 150 * size;
+circle = Image("circle.png").Scale(picture_width, picture_width);
+
+field.width = 220 * size;
+field.height = 36 * size;
+field.sprite = Sprite(Image("field.png").Scale(field.width, field.height));
+field.sprite.SetOpacity(0);
+field.padding = 16 * size;
+field.y = login.top + picture_width + 58 * size;
+
+dot.width = 7 * size;
+dot.step = 11 * size;
+dot.max = 17;
+dot.image = Image("dot.png").Scale(dot.width, dot.width);
+for (i = 0; i < dot.max; i++) {
+  dots[i] = Sprite(dot.image);
+  dots[i].SetOpacity(0);
+}
+
+placeholder.image = 0;
+placeholder.sprite = Sprite();
+fun set_placeholder(text) {
+  placeholder.image = Image.Text(text, 0.62, 0.62, 0.64, 1, font);
+  placeholder.sprite.SetImage(placeholder.image);
+}
+set_placeholder(text_password);
+placeholder.sprite.SetOpacity(0);
+
+hint.image = Image.Text(text_hint, 0.62, 0.62, 0.64, 1, font);
+hint.sprite = Sprite(hint.image);
+hint.sprite.SetPosition(center_x - hint.image.GetWidth() / 2, field.y + field.height + 16 * size, 4);
+hint.sprite.SetOpacity(0);
+
+fun part(whole, number) {  # the text between two colons, counted from 0
+  whole = String(whole);
+  result = "";
+  colons = 0;
+  for (at = 0; at < whole.Length(); at++) {
+    letter = whole.CharAt(at);
+    # The last part, the name, may hold what it likes
+    if (letter == ":" && colons < 4) colons++;
+    else if (colons == number) result = result + letter;
+  }
+  return result;
+}
+
+fun show_boot(opacity) {
+  logo.sprite.SetOpacity(opacity);
+  bar.sprite.SetOpacity(opacity);
+  bar_bg.sprite.SetOpacity(opacity);
+}
+
+fun add_user(number, user, name) {
+  if (name == "") name = user;
+  # The hook of kintsugios-encryption puts the pictures here, round already
+  picture = Image("user-" + user + ".png");
+  initial = "";
+  if (picture) picture = picture.Scale(picture_width, picture_width);
+  else {
+    picture = circle;
+    initial = String(name).CharAt(0);
+  }
+  users[number].picture = Sprite(picture);
+  users[number].initial_image = Image.Text(initial, 1, 1, 1, 1, initial_font);
+  users[number].initial = Sprite(users[number].initial_image);
+  users[number].name_image = Image.Text(name, 1, 1, 1, 1, name_font);
+  users[number].name = Sprite(users[number].name_image);
+  if (number > login.count) login.count = number;
+  user_opacity(number, 0);
+}
+
+fun user_opacity(number, opacity) {
+  users[number].picture.SetOpacity(opacity);
+  users[number].initial.SetOpacity(opacity);
+  users[number].name.SetOpacity(opacity);
+}
+
+fun place_user(number, x, opacity) {
+  users[number].picture.SetPosition(x - picture_width / 2, login.top, 3);
+  users[number].initial.SetPosition(x - users[number].initial_image.GetWidth() / 2,
+                                    login.top + (picture_width - users[number].initial_image.GetHeight()) / 2, 4);
+  users[number].name.SetPosition(x - users[number].name_image.GetWidth() / 2, login.top + picture_width + 14 * size, 4);
+  user_opacity(number, opacity);
+}
+
+fun show_users(chosen) {
+  show_boot(0);
+  hint.sprite.SetOpacity(0);
+  field.sprite.SetOpacity(0);
+  placeholder.sprite.SetOpacity(0);
+  for (i = 0; i < dot.max; i++) dots[i].SetOpacity(0);
+  left = center_x - (login.count - 1) * picture_step / 2;
+  for (n = 1; n <= login.count; n++) {
+    opacity = 0.4;
+    if (n == chosen) opacity = 1;
+    place_user(n, left + (n - 1) * picture_step, opacity);
+  }
+}
+
+fun show_password(chosen) {
+  show_boot(0);
+  login.chosen = chosen;
+  for (n = 1; n <= login.count; n++) user_opacity(n, 0);
+  if (login.count > 0) place_user(chosen, center_x, 1);
+}
+
+fun place_field(offset) {
+  x = center_x - field.width / 2 + offset;
+  field.sprite.SetPosition(x, field.y, 3);
+  placeholder.sprite.SetPosition(x + field.padding, field.y + (field.height - placeholder.image.GetHeight()) / 2, 4);
+  for (i = 0; i < dot.max; i++)
+    dots[i].SetPosition(x + field.padding + i * dot.step, field.y + (field.height - dot.width) / 2, 4);
+}
+
 prompt.sprite = Sprite();
-bullets.sprite = Sprite();
-
 fun display_password_callback(prompt_text, bullet_count) {
-  prompt.image = Image.Text(prompt_text, 1, 1, 1);
-  prompt.sprite.SetImage(prompt.image);
-  prompt.sprite.SetPosition(center_x - prompt.image.GetWidth() / 2, bar_bg.y + 30, 3);
-  prompt.sprite.SetOpacity(1);
-
-  s = "";
-  for (i = 0; i < bullet_count; i++) s = s + "•";
-  if (bullet_count == 0) s = " ";
-  bullets.image = Image.Text(s, 1, 1, 1);
-  bullets.sprite.SetImage(bullets.image);
-  bullets.sprite.SetPosition(center_x - bullets.image.GetWidth() / 2, bar_bg.y + 56, 3);
-  bullets.sprite.SetOpacity(1);
+  show_boot(0);
+  if (prompt_text != "kintsugios") {
+    # Someone else asks, e.g. for a second disk: say what for
+    prompt.image = Image.Text(prompt_text, 1, 1, 1, 1, font);
+    prompt.sprite.SetImage(prompt.image);
+    prompt.sprite.SetPosition(center_x - prompt.image.GetWidth() / 2, field.y - 40 * size, 4);
+    prompt.sprite.SetOpacity(1);
+  }
+  field.sprite.SetOpacity(1);
+  placeholder.sprite.SetOpacity(bullet_count == 0);
+  for (i = 0; i < dot.max; i++) dots[i].SetOpacity(i < bullet_count);
+  login.shown = 1;
+  if (login.shake == 0) place_field(0);
 }
 Plymouth.SetDisplayPasswordFunction(display_password_callback);
 
 fun display_normal_callback() {
+  # After an answer the picture stays until it is clear that it was right
+  field.sprite.SetOpacity(0);
+  placeholder.sprite.SetOpacity(0);
   prompt.sprite.SetOpacity(0);
-  bullets.sprite.SetOpacity(0);
+  for (i = 0; i < dot.max; i++) dots[i].SetOpacity(0);
+  if (login.count == 0) show_boot(1);
 }
 Plymouth.SetDisplayNormalFunction(display_normal_callback);
 
+# A wrong password shakes the field
+fun refresh_callback() {
+  if (login.shake > 0) {
+    login.shake--;
+    place_field(Math.Int(Math.Sin(login.shake * 0.9) * login.shake * 0.5 * size));
+  }
+}
+Plymouth.SetRefreshFunction(refresh_callback);
+
 # Show messages (e.g. file system check) at the bottom
 message.sprite = Sprite();
-fun message_callback(text) {
-  message.image = Image.Text(text, 0.6, 0.58, 0.55);
+fun message_callback(message_text) {
+  if (part(message_text, 0) == "kintsugios") {
+    what = part(message_text, 1);
+    # There is no way to turn text into a number
+    number = 0;
+    for (n = 1; n < 32; n++) if ("" + n == part(message_text, 2)) number = n;
+    if (what == "user") add_user(number, part(message_text, 3), part(message_text, 4));
+    if (what == "choose") show_users(number);
+    if (what == "password") set_placeholder(text_password);
+    if (what == "new") set_placeholder(text_new);
+    if (what == "again") set_placeholder(text_again);
+    if (what == "password" || what == "new" || what == "again") show_password(number);
+    if (what == "new" || what == "checking") hint.sprite.SetOpacity(0);
+    if (what == "hint") hint.sprite.SetOpacity(1);
+    if (what == "wrong") login.shake = 24;
+    return;
+  }
+  # What cryptsetup says about it is for the text console
+  if (part(message_text, 0) == "cryptsetup") return;
+  message.image = Image.Text(message_text, 0.6, 0.58, 0.55, 1, font);
   message.sprite.SetImage(message.image);
   message.sprite.SetPosition(center_x - message.image.GetWidth() / 2, Window.GetY() + Window.GetHeight() - 60, 3);
 }

@@ -47,10 +47,13 @@ Description: KintsugiOS defaults for the Cinnamon desktop
 Package: kintsugios-boot-screen
 Architecture: all
 Depends: ${misc:Depends},
+         fontconfig,
+         fonts-inter,
          plymouth,
          plymouth-label
 Breaks: kintsugios-look (<< 0.2.0)
 Replaces: kintsugios-look (<< 0.2.0)
 Description: boot screen of KintsugiOS
- A Plymouth theme with the logo of KintsugiOS and a progress bar. It becomes the
- boot screen when the package is installed for the first time.
+ A Plymouth theme with the logo of KintsugiOS and a progress bar, and a prompt
+ of the users and their password for an encrypted disk. It becomes
+ the boot screen when the package is installed for the first time.

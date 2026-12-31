@@ -99,6 +99,11 @@ def main():
     save("icons/kintsugios-music.svg", tile("#b794ff", "#5636d6", note))
     boot = "plymouth/kintsugios/"
     render(svg(160, 160, f'<g fill="#fff">{K}</g>', "20 20 164 160"), 160, 160).save(os.path.join(HERE, boot, "logo.png"))
+    render(svg(192, 192, '<circle cx="96" cy="96" r="96" fill="#636366"/>'), 192, 192).save(os.path.join(HERE, boot, "circle.png"))
+    # The password prompt, drawn at twice its size for Retina displays
+    render(svg(440, 72, '<rect x="1" y="1" width="438" height="70" rx="35" fill="#fff" fill-opacity=".14" '
+               'stroke="#fff" stroke-opacity=".28" stroke-width="2"/>'), 440, 72).save(os.path.join(HERE, boot, "field.png"))
+    render(svg(14, 14, '<circle cx="7" cy="7" r="7" fill="#fff"/>'), 14, 14).save(os.path.join(HERE, boot, "dot.png"))
     for name, colour in (("bar-background", "#3a3a3c"), ("bar", "#ffffff")):
         render(svg(230, 6, f'<rect width="230" height="6" rx="3" fill="{colour}"/>'), 230, 6).save(
             os.path.join(HERE, boot, name + ".png"))

@@ -1,1 +1,2 @@
 data/plymouth/kintsugios usr/share/plymouth/themes/
+data/initramfs/kintsugios-boot-screen usr/share/initramfs-tools/hooks/
