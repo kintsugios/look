@@ -1,9 +1,9 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: kintsugios-look
 Source: https://github.com/kintsugios/look
-Comment: The package also contains the MacTahoe GTK theme (MIT), the MacTahoe
- icon theme and the WhiteSur cursors (both GPL-3.0) by vinceliuice, from
- https://github.com/vinceliuice. Their licences are next to this file.
+Comment: The package also contains the WhiteSur cursors (GPL-3.0) by
+ vinceliuice, from https://github.com/vinceliuice/WhiteSur-cursors. Their
+ licence is next to this file.
 
 Files: *
 Copyright: 2026 Christian Manivong

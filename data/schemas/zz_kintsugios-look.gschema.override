@@ -11,8 +11,8 @@ font='Inter 10'
 
 [x.dm.slick-greeter]
 background='/usr/share/backgrounds/kintsugios/kintsugios-glass.jpg'
-theme-name='MacTahoe-Dark'
-icon-theme-name='MacTahoe-dark'
+theme-name='Mint-Y-Dark'
+icon-theme-name='Mint-Y'
 cursor-theme-name='WhiteSur-cursors'
 font-name='Inter 11'
 draw-grid=false

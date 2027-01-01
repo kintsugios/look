@@ -1,3 +1,11 @@
+kintsugios-look (0.2.10) resolute; urgency=medium
+
+  * Without the MacTahoe theme and icons: they come with kintsugios-mac-extras.
+    The icons are Cutefish's, and our own are added to them. Cinnamon uses
+    Linux Mint's theme.
+
+ -- Christian Manivong <13945902+chrismanivong@users.noreply.github.com>  Fri, 01 Jan 2027 03:45:00 +0100
+
 kintsugios-look (0.2.7) resolute; urgency=medium
 
   * Boot screen: with an encrypted disk it shows the users with their pictures

@@ -26,7 +26,6 @@ APPEARANCE_VALUES = [
     ("look", "Glas (Look)", "setLook", "s", "", LOOK),
     ("wallpaper", "Hintergrundbild", "setWallpaper", "s", f"{BACKGROUNDS}/default.cutefish.jpg",
      f"{BACKGROUNDS}/kintsugios-glass.jpg"),
-    ("iconTheme", "Icons", "setIconTheme", "s", "Cutefish", "MacTahoe"),
     ("cursorTheme", "Mauszeiger", "setCursorTheme", "s", "default", "WhiteSur-cursors"),
     ("coloredWindowControls", "Farbige Fensterknöpfe", "setColoredWindowControls", "b", False, True),
     ("systemFontPointSize", "Schriftgröße", "setSystemFontPointSize", "d", 9.0, 9.75),

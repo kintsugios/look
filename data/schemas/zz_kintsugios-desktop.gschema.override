@@ -8,23 +8,23 @@ enabled-applets=['panel1:left:0:menu@cinnamon.org', 'panel1:left:1:global-menu@k
 enabled-extensions=['launchpad@kintsugios', 'dock@kintsugios', 'window-glass@kintsugios', 'mac-keys@kintsugios', 'lock-screen@kintsugios', 'cutefish-apps@kintsugios']
 
 [org.cinnamon.theme]
-name='MacTahoe-Dark'
+name='Mint-Y-Dark'
 
 [org.cinnamon.desktop.interface]
 keyboard-layout-show-flags=true
-gtk-theme='MacTahoe-Dark'
-icon-theme='MacTahoe-dark'
+gtk-theme='Mint-Y-Dark'
+icon-theme='Mint-Y'
 cursor-theme='WhiteSur-cursors'
 font-name='Inter 10'
 
 [org.cinnamon.desktop.wm.preferences]
 button-layout='close,minimize,maximize:'
-theme='MacTahoe-Dark'
+theme='Mint-Y-Dark'
 titlebar-font='Inter Bold 10'
 
 [org.gnome.desktop.interface]
-gtk-theme='MacTahoe-Dark'
-icon-theme='MacTahoe-dark'
+gtk-theme='Mint-Y-Dark'
+icon-theme='Mint-Y'
 cursor-theme='WhiteSur-cursors'
 font-name='Inter 10'
 document-font-name='Inter 10'
@@ -32,7 +32,7 @@ color-scheme='prefer-dark'
 
 [org.gnome.desktop.wm.preferences]
 button-layout='close,minimize,maximize:'
-theme='MacTahoe-Dark'
+theme='Mint-Y-Dark'
 titlebar-font='Inter Bold 10'
 
 # Super+Space opens the search, like Cmd+Space on a Mac; switching the

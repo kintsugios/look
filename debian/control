@@ -2,7 +2,7 @@ Source: kintsugios-look
 Section: x11
 Priority: optional
 Maintainer: Christian Manivong <13945902+chrismanivong@users.noreply.github.com>
-Build-Depends: ca-certificates, curl, debhelper-compat (= 13), gtk-update-icon-cache, xz-utils
+Build-Depends: ca-certificates, curl, debhelper-compat (= 13)
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
 
@@ -19,10 +19,10 @@ Recommends: kintsugios-boot-screen
 Breaks: kintsugios-look-cinnamon (<< 0.2.4)
 Replaces: kintsugios-look-cinnamon (<< 0.2.4)
 Description: look of KintsugiOS
- The MacTahoe theme and icons, the WhiteSur cursors, the wallpaper and
- KintsugiOS's icons. For the Cutefish desktop also a look pack with clear glass
- and the defaults of new users. "kintsugios-look apply" gives it to users that
- already exist and keeps what they have chosen themselves.
+ The WhiteSur cursors, the wallpaper and KintsugiOS's icons, and for the
+ Cutefish desktop a look pack with clear glass and the defaults of new users.
+ "kintsugios-look apply" gives it to users that already exist and keeps what
+ they have chosen themselves.
  .
  No Apple graphics are included.
 
@@ -32,6 +32,7 @@ Depends: ${misc:Depends},
          cinnamon,
          cinnamon-kintsugi-addons,
          kintsugios-look (= ${binary:Version}),
+         mint-themes,
          mint-y-icons,
          nemo,
          slick-greeter

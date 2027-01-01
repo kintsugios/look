@@ -1,11 +1,13 @@
 # kintsugios-look
 
-What KintsugiOS looks like: theme, icons, pointer, wallpaper, boot screen and the defaults of new
-users. The model is macOS Tahoe; **Apple's artwork is not included**.
+What KintsugiOS looks like: icons, pointer, wallpaper, boot screen and the defaults of new users. The
+model is macOS Tahoe; **neither Apple's artwork nor copies of it are included**. Icons and the look of
+GTK programs are Cutefish's. Who wants the original look installs
+[mac-extras](https://github.com/kintsugios/mac-extras).
 
 | Package | Contents |
 |---|---|
-| `kintsugios-look` | theme, icons, pointer and wallpaper, and for the Cutefish desktop the look and the defaults. Needs no Cinnamon |
+| `kintsugios-look` | own icons, pointer and wallpaper, and for the Cutefish desktop the look and the defaults. Needs no Cinnamon |
 | `kintsugios-boot-screen` | boot screen (Plymouth), comes along as a recommendation |
 | `kintsugios-look-cinnamon` | defaults for Cinnamon and Mint's login screen |
 
@@ -29,7 +31,7 @@ changes the programs pinned to the dock. Run `reset` before you remove the packa
 
 | Part | Where |
 |---|---|
-| MacTahoe theme and icons, WhiteSur pointers | [`tools/make-theme.sh`](tools/make-theme.sh) downloads them when building, pinned to a commit and checked by sha256, and removes the icons that imitate Apple's |
+| WhiteSur pointers | [`tools/make-theme.sh`](tools/make-theme.sh) downloads them when building, pinned to a commit and checked by sha256 |
 | Own icons, wallpaper, boot screen | [`data/`](data), drawn by [`tools/generate.py`](tools/generate.py): run it by hand after a change and commit the results |
 | Cutefish: glass of the dock, menus and control center | [`look.json`](data/cutefish/looks/kintsugios/tahoe/look.json), rules in [cutefishos/looks](https://github.com/cutefishos/looks) |
 | Cutefish: defaults of new users | [`data/cutefish/skel`](data/cutefish/skel/.config/cutefish); the same values are in [`bin/kintsugios-look`](bin/kintsugios-look) |
@@ -39,9 +41,8 @@ changes the programs pinned to the dock. Run `reset` before you remove the packa
 The defaults only apply where a user has not chosen anything else. `zz_` makes sure that they are read
 after Mint's.
 
-The own icons are in the MacTahoe theme under the names of Mint's icons. So they win without changing a
-file of another package. Cutefish's own programs show Cutefish's icons: the theme links to them,
-otherwise the desktop puts a white plate behind them.
+The own icons are added to Cutefish's icon theme under the names of Mint's icons, for programs it has
+none for. Elsewhere the desktop would put a white plate behind them.
 
 ## Build
 
@@ -49,10 +50,7 @@ otherwise the desktop puts a white plate behind them.
 tools/build-deb.sh          # into build/, needs the internet
 ```
 
-The list `APPLE_LOOKALIKES` and the commit of the icon theme must match
-[mac-extras](https://github.com/kintsugios/mac-extras), which brings back exactly these icons on request.
-
 ## Licenses
 
-Our own part: BSD-3-Clause. MacTahoe-gtk-theme: MIT. MacTahoe-icon-theme and WhiteSur-cursors: GPL-3.0.
-Those three are by [vinceliuice](https://github.com/vinceliuice); their license texts are in the package.
+Our own part: BSD-3-Clause. WhiteSur-cursors: GPL-3.0, by [vinceliuice](https://github.com/vinceliuice);
+the license text is in the package.
