@@ -1,3 +1,10 @@
+kintsugios-look (0.2.12) resolute; urgency=medium
+
+  * apt takes the Cutefish packages from KintsugiOS's package source, even when
+    another source offers a higher version, which would lack our patches.
+
+ -- Christian Manivong <13945902+chrismanivong@users.noreply.github.com>  Fri, 01 Jan 2027 12:45:00 +0100
+
 kintsugios-look (0.2.11) resolute; urgency=medium
 
   * The modules of the Control Center cast a wide, soft shadow, like in macOS
