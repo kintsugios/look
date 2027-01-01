@@ -1,12 +1,5 @@
 #!/bin/sh
 set -e
-# The name people see, in Settings for example. ID and the rest stay, as Mint's
-# update manager and software sources read them. The trigger brings the name back
-# after an update of base-files.
-if { [ "$1" = configure ] || [ "$1" = triggered ]; } && [ -f /usr/lib/os-release ]; then
-    version=$(. /usr/lib/os-release && echo "${VERSION_ID:-}")
-    sed -i "s/^PRETTY_NAME=.*/PRETTY_NAME=\"KintsugiOS${version:+ $version}\"/" /usr/lib/os-release
-fi
 # Up to 0.2.7 the MacTahoe icons were in this package. What gtk-update-icon-cache
 # made in their folders stays behind and names icons that are gone.
 if [ "$1" = configure ]; then
@@ -19,8 +12,3 @@ if [ "$1" = configure ]; then
     done
 fi
 #DEBHELPER#
-# On a running system at once, not only after the next start: debhelper's call
-# above leaves out the lines marked with "!".
-if [ "$1" = configure ] && [ -d /run/systemd/system ]; then
-    systemd-tmpfiles --create --boot kintsugios-look.conf || true
-fi

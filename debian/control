@@ -13,6 +13,7 @@ Depends: ${misc:Depends},
          fonts-inter,
          gtk-update-icon-cache,
          hicolor-icon-theme,
+         kintsugios-base,
          python3,
          systemd
 Recommends: kintsugios-boot-screen

@@ -1,3 +1,11 @@
+kintsugios-look (0.2.15) resolute; urgency=medium
+
+  * Only what is a matter of looks. The name of the system, the apt rule, the
+    settings of zsh, those of Firefox and Thunderbird, Mint's welcome window and
+    /Users are in kintsugios-base now, which this package depends on.
+
+ -- Christian Manivong <13945902+chrismanivong@users.noreply.github.com>  Fri, 01 Jan 2027 22:50:00 +0100
+
 kintsugios-look (0.2.14) resolute; urgency=medium
 
   * /Users leads to /home, and /Users/Shared is a folder for all users, as on a

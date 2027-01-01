@@ -1,6 +1,0 @@
-# The folders of a Mac: /Users is another way to /home, /Users/Shared is for all users.
-L  /Users        -     -     -     - home
-# Everybody can put something there, only the owner can delete it. The colons: a folder
-# that is there already keeps its owner and permissions. "!": not while an image is
-# built, where /home has to stay empty.
-d! /home/Shared  :1777 :root :root -
