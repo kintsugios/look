@@ -8,4 +8,8 @@ if [ "$1" = remove ] && [ -f /usr/lib/os-release ]; then
     name=$(. /usr/lib/os-release && echo "${NAME:-Linux}${VERSION_ID:+ $VERSION_ID}")
     sed -i "s/^PRETTY_NAME=.*/PRETTY_NAME=\"$name\"/" /usr/lib/os-release
 fi
+# The link only. What is in /home/Shared belongs to the users.
+if [ "$1" = remove ] && [ "$(readlink /Users)" = home ]; then
+    rm -f /Users
+fi
 #DEBHELPER#

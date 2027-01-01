@@ -19,3 +19,8 @@ if [ "$1" = configure ]; then
     done
 fi
 #DEBHELPER#
+# On a running system at once, not only after the next start: debhelper's call
+# above leaves out the lines marked with "!".
+if [ "$1" = configure ] && [ -d /run/systemd/system ]; then
+    systemd-tmpfiles --create --boot kintsugios-look.conf || true
+fi

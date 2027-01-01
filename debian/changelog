@@ -1,3 +1,10 @@
+kintsugios-look (0.2.14) resolute; urgency=medium
+
+  * /Users leads to /home, and /Users/Shared is a folder for all users, as on a
+    Mac: everybody can put something there, only the owner can delete it.
+
+ -- Christian Manivong <13945902+chrismanivong@users.noreply.github.com>  Fri, 01 Jan 2027 22:30:00 +0100
+
 kintsugios-look (0.2.13) resolute; urgency=medium
 
   * New users get settings for zsh: the prompt of a Mac, a history, and moving

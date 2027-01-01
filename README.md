@@ -36,6 +36,7 @@ changes the programs pinned to the dock. Run `reset` before you remove the packa
 | Own icons, wallpaper, boot screen | [`data/`](data), drawn by [`tools/generate.py`](tools/generate.py): run it by hand after a change and commit the results |
 | Cutefish: glass of the dock, menus and control center | [`look.json`](data/cutefish/looks/kintsugios/tahoe/look.json), rules in [cutefishos/looks](https://github.com/cutefishos/looks) |
 | Cutefish: defaults of new users | [`data/cutefish/skel`](data/cutefish/skel/.config/cutefish); the same values are in [`bin/kintsugios-look`](bin/kintsugios-look) |
+| `/Users` and `/Users/Shared` as on a Mac: a link to `/home` and a folder for all users in it | [`kintsugios-look.tmpfiles`](debian/kintsugios-look.tmpfiles). `/home` stays the real place |
 | apt: Cutefish only from KintsugiOS's source | [`kintsugios.pref`](data/apt/kintsugios.pref) |
 | Cinnamon: menu bar, dock, font, window buttons | [`zz_kintsugios-desktop.gschema.override`](data/schemas/zz_kintsugios-desktop.gschema.override) |
 | Cinnamon: wallpaper, Mint's login screen | [`zz_kintsugios-look.gschema.override`](data/schemas/zz_kintsugios-look.gschema.override) |
