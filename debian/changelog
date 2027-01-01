@@ -1,3 +1,10 @@
+kintsugios-look (0.2.11) resolute; urgency=medium
+
+  * The modules of the Control Center cast a wide, soft shadow, like in macOS
+    Tahoe. Needs the compositor with module_shadow; an older one ignores it.
+
+ -- Christian Manivong <13945902+chrismanivong@users.noreply.github.com>  Fri, 01 Jan 2027 06:00:00 +0100
+
 kintsugios-look (0.2.10) resolute; urgency=medium
 
   * Without the MacTahoe theme and icons: they come with kintsugios-mac-extras.

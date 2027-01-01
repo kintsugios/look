@@ -71,6 +71,7 @@
     },
     "module_radius": 22,
     "media_radius": 26,
+    "module_shadow": 1.0,
     "frost": { "blur": 1.5, "spread": 130, "shade": 0.04 },
     "presence": {
       "open": { "stiffness": 28, "duration": 380 },
