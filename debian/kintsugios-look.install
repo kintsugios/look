@@ -6,3 +6,4 @@ data/mozilla/kintsugios.js usr/lib/firefox/defaults/pref/
 data/mozilla/kintsugios.js usr/lib/thunderbird/defaults/pref/
 data/norun.flag etc/skel/.linuxmint/mintwelcome/
 data/apt/kintsugios.pref etc/apt/preferences.d/
+data/skel/.zshrc etc/skel/

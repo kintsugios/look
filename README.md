@@ -1,6 +1,7 @@
 # kintsugios-look
 
 What KintsugiOS looks like: icons, pointer, wallpaper, boot screen and the defaults of new users. The
+| zsh: defaults of new users | [`data/skel/.zshrc`](data/skel/.zshrc), with the prompt of a Mac |
 model is macOS Tahoe; **neither Apple's artwork nor copies of it are included**. Icons and the look of
 GTK programs are Cutefish's. Who wants the original look installs
 [mac-extras](https://github.com/kintsugios/mac-extras).
