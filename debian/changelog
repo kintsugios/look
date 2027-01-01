@@ -2,6 +2,7 @@ kintsugios-look (0.2.13) resolute; urgency=medium
 
   * New users get settings for zsh: the prompt of a Mac, a history, and moving
     word by word with Option and the arrow keys.
+  * The dock of new users has Cutefish's terminal instead of Velocitty.
 
  -- Christian Manivong <13945902+chrismanivong@users.noreply.github.com>  Fri, 01 Jan 2027 15:30:00 +0100
 
