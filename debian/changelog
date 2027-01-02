@@ -1,3 +1,12 @@
+kintsugios-look (0.2.16) resolute; urgency=medium
+
+  * Only what is a matter of looks: the programs in the dock of new users are in
+    kintsugios-base now.
+  * No kintsugios-look-cinnamon any more: KintsugiOS has the Cutefish desktop.
+    It set the panels and shortcuts of Cinnamon.
+
+ -- Christian Manivong <13945902+chrismanivong@users.noreply.github.com>  Sat, 02 Jan 2027 10:00:00 +0100
+
 kintsugios-look (0.2.15) resolute; urgency=medium
 
   * Only what is a matter of looks. The name of the system, the apt rule, the

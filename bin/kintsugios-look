@@ -21,7 +21,7 @@ APPEARANCE = ("org.cutefish.Services", "/org/cutefish/Services/Appearance", "org
 DOCK = ("org.cutefish.Dock", "/Dock", "org.cutefish.Dock")
 
 # key, name for people, setter, D-Bus type, Cutefish's default, ours.
-# The values must be the same as in /etc/skel/.config/cutefish.
+# The values must be the same as in /etc/skel/.config/cutefish; the dock's is in kintsugios-base.
 APPEARANCE_VALUES = [
     ("look", "Glas (Look)", "setLook", "s", "", LOOK),
     ("wallpaper", "Hintergrundbild", "setWallpaper", "s", f"{BACKGROUNDS}/default.cutefish.jpg",

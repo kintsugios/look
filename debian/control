@@ -13,38 +13,19 @@ Depends: ${misc:Depends},
          fonts-inter,
          gtk-update-icon-cache,
          hicolor-icon-theme,
-         kintsugios-base,
+         kintsugios-base (>= 0.1.2),
          python3,
          systemd
 Recommends: kintsugios-boot-screen
-Breaks: kintsugios-look-cinnamon (<< 0.2.4)
-Replaces: kintsugios-look-cinnamon (<< 0.2.4)
+Conflicts: kintsugios-look-cinnamon
+Replaces: kintsugios-look-cinnamon
 Description: look of KintsugiOS
  The WhiteSur cursors, the wallpaper and KintsugiOS's icons, and for the
- Cutefish desktop a look pack with clear glass and the defaults of new users.
+ Cutefish desktop a look pack with clear glass, which new users get by default.
  "kintsugios-look apply" gives it to users that already exist and keeps what
  they have chosen themselves.
  .
  No Apple graphics are included.
-
-Package: kintsugios-look-cinnamon
-Architecture: all
-Depends: ${misc:Depends},
-         cinnamon,
-         cinnamon-kintsugi-addons,
-         kintsugios-look (= ${binary:Version}),
-         mint-themes,
-         mint-y-icons,
-         nemo,
-         slick-greeter
-Breaks: kintsugios-look (<< 0.2.0)
-Replaces: kintsugios-look (<< 0.2.0)
-Description: KintsugiOS defaults for the Cinnamon desktop
- The menu bar at the top, the dock, the window buttons on the left, the theme,
- the font and the wallpaper as defaults of new users of Cinnamon, and the same
- look for the login screen of Linux Mint.
- .
- The defaults only apply where a user has not chosen something else.
 
 Package: kintsugios-boot-screen
 Architecture: all
