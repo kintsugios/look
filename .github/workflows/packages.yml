@@ -6,7 +6,7 @@ name: Packages
 
 on:
   push:
-    branches: [cutefish]
+    branches: [main]
     paths-ignore: ['**.md']
   pull_request:
   workflow_dispatch:
@@ -41,7 +41,7 @@ jobs:
           retention-days: 7
 
   release:
-    if: github.event_name != 'pull_request' && github.ref_name == 'cutefish'
+    if: github.event_name != 'pull_request' && github.ref_name == 'main'
     needs: build
     runs-on: ubuntu-24.04
     permissions:
